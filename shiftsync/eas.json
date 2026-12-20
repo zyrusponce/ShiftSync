@@ -1,4 +1,7 @@
 {
+  "cli": {
+    "appVersionSource": "local"
+  },
   "build": {
     "preview": {
       "distribution": "internal",
@@ -14,9 +17,13 @@
     "production": {
       "distribution": "store",
       "developmentClient": false,
+      "autoIncrement": true,
       "env": {
         "EXPO_PUBLIC_API_BASE_URL": "https://shiftsync-api-v12i.onrender.com"
       }
     }
+  },
+  "submit": {
+    "production": {}
   }
 }

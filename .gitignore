@@ -12,3 +12,16 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Google Play / App Store service account keys.
+*service-account*.json
+*serviceaccount*.json
+*service_account*.json
+*eas-submit*.json
+*play-store*.json
+shiftsync-511308-*.json
+
+# Leftovers from the old flat layout. The app lives in shiftsync/.
+/.env
+/node_modules/
+/.expo/
