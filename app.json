@@ -3,26 +3,37 @@
     "name": "ShiftSync",
     "slug": "shiftsync",
     "version": "1.0.0",
+    "scheme": [
+      "shiftsync",
+      "com.shiftsync.mobile"
+    ],
     "orientation": "portrait",
-    "icon": "./assets/logo.png",
+    "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.shiftsync.mobile"
+      "bundleIdentifier": "com.shiftsync.mobile",
+      "buildNumber": "1"
     },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#F5EBD8",
-        "foregroundImage": "./assets/logo.png"
+        "foregroundImage": "./assets/adaptive-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": true,
       "package": "com.shiftsync.mobile",
+      "versionCode": 2,
       "softwareKeyboardLayoutMode": "resize"
     },
     "web": {
-      "favicon": "./assets/logo.png"
+      "favicon": "./assets/favicon.png"
     },
-    "plugins": ["@react-native-community/datetimepicker", "expo-font"],
+    "plugins": [
+      "@react-native-community/datetimepicker",
+      "expo-font",
+      "expo-web-browser"
+    ],
     "extra": {
       "eas": {
         "projectId": "68942d60-16d2-4c43-8211-f037400e43e8"

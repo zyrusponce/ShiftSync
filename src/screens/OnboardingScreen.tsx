@@ -203,7 +203,7 @@ export function OnboardingScreen() {
               <Label>
                 {met
                   ? "You are always in charge. I suggest available times, explain conflicts, and wait for your confirmation before anything changes."
-                  : "A friendly extra pair of eyes on your calendar. In this demo, I use local rules to check your saved schedule."}
+                  : "A friendly extra pair of eyes on your calendar. I use local rules to check your saved schedule."}
               </Label>
             </Card>
             <Button variant="secondary" onPress={() => setMet(true)}>

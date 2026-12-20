@@ -99,8 +99,8 @@ export function SettingsScreen({ route, navigation }: StackProps<"Settings">) {
               title="Password"
               onPress={() =>
                 Alert.alert(
-                  "Local demo",
-                  "Passwords are not stored or authenticated in this demo. Password management needs a configured authentication service.",
+                  "Password",
+                  "ShiftSync does not store passwords. Google accounts are managed by Google. This device keeps only your profile and schedule.",
                 )
               }
             />
@@ -165,8 +165,8 @@ export function SettingsScreen({ route, navigation }: StackProps<"Settings">) {
             {toggle("shiftNotifications", "Shift notifications")}
           </Card>
           <Label tone="muted" size={12}>
-            These preferences control the in-app notification list. Push
-            delivery needs a notification service.
+                          These preferences control the in-app notification list. Push
+              notifications are not available in this version.
           </Label>
         </>
       )}
@@ -211,16 +211,16 @@ export function SettingsScreen({ route, navigation }: StackProps<"Settings">) {
         <>
           <Section title="Security" />
           <Card>
-            <Label weight="semibold">Your local demo</Label>
+            <Label weight="semibold">Your account</Label>
             <Label style={{ marginTop: 12 }}>
-              There is no authenticated online account in this build. Passwords
-              are never saved. Profile and scheduling data are stored in this
-              app’s local storage, without a cloud backup.
+              Sign in with Google to use your Google name and email. ShiftSync
+              never sees your Google password, and it does not store passwords
+              for email sign-in.
             </Label>
             <Label style={{ marginTop: 12 }}>
-              Use example information when trying the demo. Production security
-              requires an authentication service and a protected storage
-              strategy.
+              Profile and scheduling data are stored in this app’s local
+              storage, without a cloud backup. Do not store sensitive
+              information you would not keep on this phone.
             </Label>
           </Card>
         </>

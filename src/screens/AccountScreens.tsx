@@ -160,8 +160,8 @@ export function ProfileScreen({ navigation }: StackProps<"Profile">) {
         icon="log-out-outline"
         onPress={() =>
           Alert.alert(
-            "Log out of the demo?",
-            "Your schedule stays on this device. This demo is not an authenticated account.",
+            "Log out of ShiftSync?",
+            "Your schedule stays on this device. You can sign in again with Google or your email.",
             [
               { text: "Stay here", style: "cancel" },
               { text: "Log Out", onPress: logout },
@@ -176,7 +176,7 @@ export function ProfileScreen({ navigation }: StackProps<"Profile">) {
         tone="muted"
         style={{ textAlign: "center", marginTop: 20 }}
       >
-        ShiftSync · Local demo · Version 1.0.0
+        ShiftSync · Version 1.0.0
       </Label>
     </Screen>
   );
@@ -257,7 +257,7 @@ export function ConnectedCalendarsScreen({
       <Empty
         icon="link-outline"
         title="Your calendars, together."
-        description="This demo uses your local ShiftSync calendar. External calendar sync needs an authorized calendar service."
+        description="ShiftSync uses your local schedule. External calendar sync needs an authorized calendar service."
       />
       <Card>
         <Row
@@ -267,7 +267,7 @@ export function ConnectedCalendarsScreen({
           onPress={() =>
             Alert.alert(
               "Connect Google Calendar",
-              "Google OAuth and a calendar-sync backend need to be configured before you can connect an account. Your ShiftSync events are available in the Calendar tab.",
+              "Calendar sync is not available in this version. Your ShiftSync events are available in the Calendar tab.",
             )
           }
         />
@@ -278,7 +278,7 @@ export function ConnectedCalendarsScreen({
           onPress={() =>
             Alert.alert(
               "Connect Outlook",
-              "Microsoft OAuth and a calendar-sync backend need to be configured before you can connect an account.",
+              "Calendar sync is not available in this version. Your ShiftSync events are available in the Calendar tab.",
             )
           }
         />
@@ -319,8 +319,7 @@ export function SupportScreen({ navigation }: StackProps<"Support">) {
         </Label>
         <Label style={{ marginTop: 8 }}>
           Tap the friendly face above the bottom navigation. Ask about today,
-          tomorrow, conflicts, or available times. This demo uses local
-          scheduling rules.
+          tomorrow,           conflicts, or available times. CalenBud uses local scheduling rules.
         </Label>
       </Card>
       <Card>
@@ -328,10 +327,10 @@ export function SupportScreen({ navigation }: StackProps<"Support">) {
           Your data
         </Label>
         <Label style={{ marginTop: 8 }}>
-          This demo stores your profile and schedule on this device. There is no
-          cloud backup, online authentication, external calendar sync, or push
-          delivery. Uninstalling or clearing app data removes the local
-          schedule.
+          ShiftSync stores your profile and schedule on this device. Google
+          sign-in only shares your Google name and email. There is no cloud
+          backup, external calendar sync, or push delivery. Uninstalling or
+          clearing app data removes the schedule.
         </Label>
       </Card>
       <Button

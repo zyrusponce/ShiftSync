@@ -40,3 +40,11 @@ yarn-error.*
 /ios
 /android
 .env
+
+# Google Play / App Store service account keys
+*service-account*.json
+*serviceaccount*.json
+*service_account*.json
+*eas-submit*.json
+*play-store*.json
+shiftsync-511308-*.json

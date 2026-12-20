@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Alert, View } from "react-native";
 import {
   Badge,
@@ -15,6 +15,8 @@ import {
 } from "../components/ui";
 import { FadeIn, haptics } from "../components/motion";
 import { useApp } from "../store/AppStore";
+import { googleClientIds, useGoogleAuthRequest } from "../auth/google";
+import { accountFromIdToken } from "../auth/googleToken";
 import { useRootNavigation, type StackProps } from "../navigation/types";
 import { palette, useTheme } from "../theme";
 
@@ -164,7 +166,7 @@ export function WelcomeScreen({ navigation }: StackProps<"Welcome">) {
           help from CalenBud.
         </Label>
         <Label size={12} tone="muted" style={{ marginTop: 22 }}>
-          This demo saves your schedule on this device.
+          Your schedule is saved on this device.
         </Label>
       </View>
     </Screen>
@@ -181,9 +183,66 @@ function AuthForm({ signup }: { signup: boolean }) {
   const [show, setShow] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [error, setError] = useState("");
+  const [googleBusy, setGoogleBusy] = useState(false);
+  const { request, response, promptAsync, configured } =
+    useGoogleAuthRequest();
   const fail = (message: string) => {
     haptics.error();
     setError(message);
+  };
+  useEffect(() => {
+    if (!response) return;
+    if (response.type === "success") {
+      const idToken =
+        response.authentication?.idToken ?? response.params.id_token ?? "";
+      try {
+        const account = accountFromIdToken(idToken, [
+          googleClientIds.android,
+          googleClientIds.ios,
+          googleClientIds.web,
+        ]);
+        haptics.success();
+        setError("");
+        setProfile({
+          name: account.name,
+          email: account.email,
+          organization: "",
+          role: "Employee",
+        });
+      } catch (reason) {
+        fail(
+          reason instanceof Error
+            ? reason.message
+            : "Google sign-in failed. Please try again.",
+        );
+      }
+    } else if (response.type === "error") {
+      fail("Google sign-in could not finish. Please try again.");
+    }
+    setGoogleBusy(false);
+  }, [response]);
+  const startGoogle = async () => {
+    setError("");
+    if (!configured) {
+      fail(
+        "Google sign-in is not available in this build yet. Please use the email form.",
+      );
+      return;
+    }
+    if (!request) {
+      fail("Google sign-in is still loading. Please try again in a moment.");
+      return;
+    }
+    setGoogleBusy(true);
+    try {
+      const result = await promptAsync();
+      if (result.type !== "success" && result.type !== "opened") {
+        setGoogleBusy(false);
+      }
+    } catch {
+      setGoogleBusy(false);
+      fail("Google sign-in is not available right now. Please try again.");
+    }
   };
   const submit = () => {
     if (signup && !name.trim()) {
@@ -221,8 +280,8 @@ function AuthForm({ signup }: { signup: boolean }) {
   };
   const provider = (name: string) =>
     Alert.alert(
-      `${name} sign-in`,
-      `This local demo is not connected to ${name}. Use the demo form or Explore the demo. A production sign-in needs a configured authentication service.`,
+      `${name} sign-in unavailable`,
+      `Microsoft sign-in is not available in this version. Use Continue with Google or the email form.`,
     );
   return (
     <Screen
@@ -252,8 +311,9 @@ function AuthForm({ signup }: { signup: boolean }) {
       </Label>
       <Card style={{ backgroundColor: "#DFF1EA" }}>
         <Label size={12} style={{ color: palette.navy }}>
-          Local demo: this form creates a profile on your device. It does not
-          authenticate or create an online account. Passwords are never saved.
+          Your profile and schedule stay on this device. Continue with Google
+          to use your Google name and email. ShiftSync never sees your Google
+          password.
         </Label>
       </Card>
       {signup && (
@@ -320,12 +380,12 @@ function AuthForm({ signup }: { signup: boolean }) {
             variant="ghost"
             onPress={() =>
               Alert.alert(
-                "Demo terms and privacy",
-                "ShiftSync is a local demonstration, without an online account or connected services. Your name, email, and schedule are stored on this device. Do not enter sensitive information. Production terms and a privacy policy must be supplied before public launch.",
+                "Terms and privacy",
+                "ShiftSync stores your name, email, and schedule on this device. Google sign-in is handled by Google. There is no cloud backup or calendar sync. Do not enter sensitive information.",
               )
             }
           >
-            Read demo terms and privacy
+            Read terms and privacy
           </Button>
         </>
       ) : (
@@ -333,8 +393,8 @@ function AuthForm({ signup }: { signup: boolean }) {
           variant="ghost"
           onPress={() =>
             Alert.alert(
-              "Password reset",
-              "No password is stored in this local demo. An online password reset requires a configured authentication service. You can enter the demo using any valid email and an eight-character example password.",
+              "Forgot password",
+              "ShiftSync does not store passwords. Use Continue with Google, or enter any valid email and a password with at least 8 characters to continue on this device.",
             )
           }
         >
@@ -345,9 +405,10 @@ function AuthForm({ signup }: { signup: boolean }) {
         <Button
           icon="logo-google"
           variant="secondary"
-          onPress={() => provider("Google")}
+          disabled={googleBusy}
+          onPress={startGoogle}
         >
-          Continue with Google
+          {googleBusy ? "Signing in…" : "Continue with Google"}
         </Button>
         <Button
           icon="logo-microsoft"
